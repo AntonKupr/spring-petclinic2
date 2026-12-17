@@ -1,10 +1,8 @@
 import jetbrains.buildServer.configs.kotlin.v2019_2.*
-import jetbrains.buildServer.configs.kotlin.v2019_2.vcs.GitVcsRoot
 import jetbrains.buildServer.configs.kotlin.v2019_2.buildFeatures.perfmon
-import jetbrains.buildServer.configs.kotlin.v2019_2.buildSteps.gradle
 import jetbrains.buildServer.configs.kotlin.v2019_2.buildSteps.maven
+import jetbrains.buildServer.configs.kotlin.v2019_2.buildSteps.qodana
 import jetbrains.buildServer.configs.kotlin.v2019_2.triggers.vcs
-import jetbrains.buildServer.configs.kotlin.v2019_2.buildSteps.script
 
 /*
 The settings script is an entry point for defining a TeamCity
@@ -44,6 +42,11 @@ project {
                 name = "Compile and Test"
                 goals = "clean package"
                 runnerArgs = "-Dmaven.test.failure.ignore=true"
+            }
+            qodana {
+                name = "Qodana verification"
+                linter = jvmCommunity {}
+                additionalQodanaArguments = "--fail-threshold 0"
             }
         }
 
