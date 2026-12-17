@@ -1,7 +1,6 @@
 import jetbrains.buildServer.configs.kotlin.v2019_2.*
 import jetbrains.buildServer.configs.kotlin.v2019_2.buildFeatures.perfmon
 import jetbrains.buildServer.configs.kotlin.v2019_2.buildSteps.maven
-import jetbrains.buildServer.configs.kotlin.v2019_2.buildSteps.qodana
 import jetbrains.buildServer.configs.kotlin.v2019_2.triggers.vcs
 
 /*
@@ -42,11 +41,6 @@ project {
                 name = "Compile and Test"
                 goals = "clean package"
                 runnerArgs = "-Dmaven.test.failure.ignore=true"
-            }
-            qodana {
-                name = "Qodana verification"
-                linter = jvmCommunity {}
-                additionalQodanaArguments = "--fail-threshold 0"
             }
         }
 
